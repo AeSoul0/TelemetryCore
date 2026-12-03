@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1400" viewBox="0 0 1080 1400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1080" height="1400" fill="#FAFBFD"/>
+
+  <!-- ===================== TITLE ===================== -->
+  <text x="540" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#1A202C">TelemetryCore — System Architecture</text>
+  <text x="540" y="76" text-anchor="middle" font-size="14" fill="#4A5568">Electrical device control with MQTT, wireless gateway and human-in-the-loop approval</text>
+
+  <!-- ===================== ZONE 1 : INTERNET / TRUSTED ===================== -->
+  <rect x="40" y="105" width="1000" height="215" rx="14" fill="#E8F1FF" stroke="#2B6CB0" stroke-width="2"/>
+  <text x="60" y="135" font-size="15" font-weight="700" fill="#2B6CB0">INTERNET — TRUSTED ZONE · decision, authentication, software complexity</text>
+
+  <!-- MQTT Broker -->
+  <rect x="70" y="155" width="250" height="130" rx="10" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.5"/>
+  <text x="195" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#1A202C">MQTT Broker</text>
+  <text x="195" y="207" text-anchor="middle" font-size="12.5" fill="#4A5568">Mosquitto / server</text>
+  <text x="195" y="228" text-anchor="middle" font-size="12.5" fill="#4A5568">TLS port 8883</text>
+  <text x="195" y="249" text-anchor="middle" font-size="12.5" fill="#4A5568">certificate authentication</text>
+  <text x="195" y="270" text-anchor="middle" font-size="12.5" fill="#4A5568">per-topic ACL</text>
+
+  <!-- Agent -->
+  <rect x="380" y="155" width="330" height="130" rx="10" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.5"/>
+  <text x="545" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#1A202C">AI Agent / Control App</text>
+  <text x="545" y="207" text-anchor="middle" font-size="12.5" fill="#4A5568">• zero-trust policy</text>
+  <text x="545" y="228" text-anchor="middle" font-size="12.5" fill="#4A5568">• human-in-the-loop: significant commands → approval</text>
+  <text x="545" y="249" text-anchor="middle" font-size="12.5" fill="#4A5568">• audit log of every command</text>
+  <text x="545" y="270" text-anchor="middle" font-size="12.5" fill="#4A5568">• sees only MQTT topics, never pins or hardware</text>
+
+  <!-- Human -->
+  <rect x="770" y="155" width="240" height="130" rx="10" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.5"/>
+  <text x="890" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#1A202C">Human operator</text>
+  <text x="890" y="207" text-anchor="middle" font-size="12.5" fill="#4A5568">receives approval request</text>
+  <text x="890" y="228" text-anchor="middle" font-size="12.5" fill="#4A5568">ACCEPT / REJECT</text>
+  <text x="890" y="249" text-anchor="middle" font-size="12.5" fill="#4A5568">significant actions</text>
+
+  <!-- arrows inside zone 1 -->
+  <line x1="320" y1="220" x2="380" y2="220" stroke="#2B6CB0" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <line x1="380" y1="220" x2="320" y2="220" stroke="#2B6CB0" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <line x1="710" y1="220" x2="770" y2="220" stroke="#2B6CB0" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <line x1="770" y1="220" x2="710" y2="220" stroke="#2B6CB0" stroke-width="2.5" marker-end="url(#arrB)"/>
+
+  <!-- ===================== TRUST BOUNDARY ===================== -->
+  <line x1="40" y1="345" x2="1040" y2="345" stroke="#C53030" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="540" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#C53030">▲ TRUST BOUNDARY — the network ends here: TLS, login, policy ALWAYS live above this line ▲</text>
+
+  <!-- ===================== ZONE 2 : ESP32 ===================== -->
+  <rect x="290" y="375" width="500" height="185" rx="14" fill="#E9FBEE" stroke="#2F855A" stroke-width="2"/>
+  <text x="540" y="404" text-anchor="middle" font-size="16" font-weight="700" fill="#2F855A">ESP32 — Wireless gateway (bridge, does not decide)</text>
+  <text x="540" y="432" text-anchor="middle" font-size="12.5" fill="#276749">MQTT client + TLS · forwards commands and states · heartbeat and timeout</text>
+  <text x="540" y="453" text-anchor="middle" font-size="12.5" fill="#276749">no control logic · if it restarts, the link re-synchronizes by itself</text>
+
+  <!-- inner mini boxes esp32 -->
+  <rect x="320" y="475" width="200" height="60" rx="8" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.2"/>
+  <text x="420" y="500" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1A202C">MQTT ⇄ Bridge</text>
+  <text x="420" y="520" text-anchor="middle" font-size="11.5" fill="#4A5568">topic → serial frame</text>
+  <rect x="560" y="475" width="200" height="60" rx="8" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.2"/>
+  <text x="660" y="500" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1A202C">WiFi / TLS</text>
+  <text x="660" y="520" text-anchor="middle" font-size="11.5" fill="#4A5568">the only network-facing side</text>
+
+  <!-- arrow broker→esp32 -->
+  <path d="M 195 285 L 195 467 L 320 467 L 320 475" fill="none" stroke="#2B6CB0" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <text x="200" y="395" font-size="12" fill="#2B6CB0" font-weight="600">MQTT (TLS) over WiFi</text>
+  <text x="200" y="413" font-size="11" fill="#4A5568">home/cmd/# · home/state/#</text>
+
+  <!-- ===================== LINK UART ===================== -->
+  <line x1="540" y1="560" x2="540" y2="640" stroke="#805AD5" stroke-width="3" marker-end="url(#arrP)"/>
+  <line x1="560" y1="640" x2="560" y2="560" stroke="#805AD5" stroke-width="3" marker-end="url(#arrP)"/>
+  <text x="585" y="590" font-size="12.5" font-weight="700" fill="#805AD5">UART 3.3 V — command/response</text>
+  <text x="585" y="610" font-size="11.5" fill="#4A5568">framing + CRC · ACK/NACK · heartbeat</text>
+
+  <!-- trust boundary 2 -->
+  <text x="300" y="632" font-size="12" font-weight="700" fill="#C53030">untrusted link ▼</text>
+
+  <!-- ===================== ZONE 3 : STM32 ===================== -->
+  <rect x="290" y="665" width="500" height="300" rx="14" fill="#FFF7E6" stroke="#B7791F" stroke-width="2"/>
+  <text x="540" y="694" text-anchor="middle" font-size="16" font-weight="700" fill="#B7791F">STM32G431RB — Control node · 170 MHz · 128 KB / 32 KB</text>
+  <text x="540" y="718" text-anchor="middle" font-size="12.5" fill="#7B5A12">Cortex-M4 + FPU · FreeRTOS · knows nothing about the internet</text>
+
+  <rect x="315" y="735" width="450" height="66" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+  <text x="540" y="757" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A202C">SECURITY ENFORCED LOCALLY</text>
+  <text x="540" y="776" text-anchor="middle" font-size="11.5" fill="#4A5568">hard-coded command whitelist · out-of-range physical limits → NACK · fail-safe timeout → safe state · watchdog</text>
+
+  <rect x="315" y="812" width="140" height="60" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+  <text x="385" y="836" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C">CommTask</text>
+  <text x="385" y="855" text-anchor="middle" font-size="11" fill="#4A5568">UART DMA</text>
+  <rect x="470" y="812" width="140" height="60" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+  <text x="540" y="836" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C">ProcessingTask</text>
+  <text x="540" y="855" text-anchor="middle" font-size="11" fill="#4A5568">queues + state</text>
+  <rect x="625" y="812" width="140" height="60" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+  <text x="695" y="836" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C">SensorTask</text>
+  <text x="695" y="855" text-anchor="middle" font-size="11" fill="#4A5568">I²C driver</text>
+
+  <rect x="315" y="885" width="450" height="58" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+  <text x="540" y="907" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C">Producer-consumer pipeline (already in TelemetryCore)</text>
+  <text x="540" y="926" text-anchor="middle" font-size="11.5" fill="#4A5568">SensorReading → queue → TelemetryPacket → queue → UART response</text>
+
+  <!-- ===================== ZONE 4 : FIELD ===================== -->
+  <rect x="290" y="1010" width="500" height="185" rx="14" fill="#FDEEEE" stroke="#C53030" stroke-width="2"/>
+  <text x="540" y="1039" text-anchor="middle" font-size="16" font-weight="700" fill="#C53030">FIELD — sensors and loads</text>
+
+  <rect x="320" y="1065" width="200" height="95" rx="8" fill="#FFFFFF" stroke="#C53030" stroke-width="1.2"/>
+  <text x="420" y="1092" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1A202C">I²C Sensors</text>
+  <text x="420" y="1113" text-anchor="middle" font-size="11.5" fill="#4A5568">temperature / power</text>
+  <text x="420" y="1134" text-anchor="middle" font-size="11.5" fill="#4A5568">low voltage, safe</text>
+
+  <rect x="560" y="1065" width="200" height="95" rx="8" fill="#FFFFFF" stroke="#C53030" stroke-width="1.2"/>
+  <text x="660" y="1092" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1A202C">Relays + optocouplers</text>
+  <text x="660" y="1113" text-anchor="middle" font-size="11.5" fill="#4A5568">⚠ 230 V loads</text>
+  <text x="660" y="1134" text-anchor="middle" font-size="11.5" fill="#4A5568">certified modules, isolated GPIO</text>
+
+  <line x1="540" y1="965" x2="540" y2="1010" stroke="#B7791F" stroke-width="2.5" marker-end="url(#arrY)"/>
+  <text x="552" y="995" font-size="11.5" fill="#7B5A12">GPIO / I²C</text>
+
+  <!-- ===================== LEGEND : WHAT LIVES WHERE ===================== -->
+  <rect x="40" y="1230" width="1000" height="135" rx="14" fill="#EDF2F7" stroke="#718096" stroke-width="1.5"/>
+  <text x="540" y="1258" text-anchor="middle" font-size="14" font-weight="700" fill="#2D3748">WHAT LIVES WHERE — trust separation principle</text>
+  <rect x="70" y="1275" width="290" height="70" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.2"/>
+  <text x="215" y="1300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B6CB0">DECIDE → Agent / Human</text>
+  <text x="215" y="1322" text-anchor="middle" font-size="11.5" fill="#4A5568">policy, approvals, audit, TLS</text>
+  <rect x="395" y="1275" width="290" height="70" rx="8" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.2"/>
+  <text x="540" y="1300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2F855A">TRANSPORT → ESP32</text>
+  <text x="540" y="1322" text-anchor="middle" font-size="11.5" fill="#4A5568">MQTT ⇄ serial, no logic</text>
+  <rect x="720" y="1275" width="290" height="70" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+  <text x="865" y="1300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B7791F">EXECUTE (and block) → STM32</text>
+  <text x="865" y="1322" text-anchor="middle" font-size="11.5" fill="#4A5568">whitelist, physical limits, fail-safe</text>
+
+  <!-- arrow markers -->
+  <defs>
+    <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#2B6CB0"/>
+    </marker>
+    <marker id="arrP" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#805AD5"/>
+    </marker>
+    <marker id="arrY" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#B7791F"/>
+    </marker>
+  </defs>
+</svg>
